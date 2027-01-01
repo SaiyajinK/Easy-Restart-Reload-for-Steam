@@ -1,7 +1,6 @@
 import { Millennium, definePlugin } from "@steambrew/client";
 import {
   SettingsPanel,
-  readAppliedDeveloperRestartSetting,
   readSettings,
 } from "./settings";
 import { translate } from "./i18n";
@@ -70,64 +69,8 @@ async function waitForMenuItems(
   return [];
 }
 
-async function restartSteam(): Promise<void> {
-  const settings = readSettings();
-
-  const developerRestartEnabled =
-    readAppliedDeveloperRestartSetting();
-
-  try {
-    if (developerRestartEnabled) {
-      if (settings.alwaysDeveloperRestart) {
-        await Millennium.callServerMethod(
-          "restart_developer_mode",
-          {},
-        );
-      } else {
-        await Millennium.callServerMethod(
-          "restart_normal",
-          {},
-        );
-      }
-    } else {
-      if (
-        navigator.platform
-          .toLowerCase()
-          .startsWith("win") &&
-        steamWindow.SteamClient?.User
-          ?.StartRestart
-      ) {
-        steamWindow.SteamClient.User.StartRestart(
-          true,
-        );
-        return;
-      }
-
-      await Millennium.callServerMethod(
-        "restart_current_session",
-        {},
-      );
-    }
-  } catch (error: unknown) {
-    console.error(
-      "Unable to restart Steam:",
-      error,
-    );
-  }
-}
-
-async function restartDeveloperMode(): Promise<void> {
-  try {
-    await Millennium.callServerMethod(
-      "restart_developer_mode",
-      {},
-    );
-  } catch (error: unknown) {
-    console.error(
-      "Unable to restart Steam in developer mode:",
-      error,
-    );
-  }
+function restartSteam(): void {
+  steamWindow.SteamClient?.User?.StartRestart?.(true);
 }
 
 async function injectRootMenuItems(
@@ -166,9 +109,6 @@ async function injectRootMenuItems(
 
   const settings = readSettings();
 
-  const developerRestartEnabled =
-    readAppliedDeveloperRestartSetting();
-
   const injectedItems: Element[] = [];
 
   // Preserve v1.3 ordering and behavior for the existing actions.
@@ -181,7 +121,7 @@ async function injectRootMenuItems(
           documentRef,
         ),
         "restart",
-        () => void restartSteam(),
+        restartSteam,
       ),
     );
   }
@@ -196,21 +136,6 @@ async function injectRootMenuItems(
         ),
         "reload",
         () => window.location.reload(),
-      ),
-    );
-  }
-
-  if (developerRestartEnabled) {
-    injectedItems.push(
-      createMenuItem(
-        quitItem,
-        await translate(
-          "developerRestart",
-          documentRef,
-        ),
-        "developer-restart",
-        () =>
-          void restartDeveloperMode(),
       ),
     );
   }
