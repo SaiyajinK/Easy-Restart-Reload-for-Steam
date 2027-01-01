@@ -1,0 +1,12 @@
+[plugin]
+id = "easy-restart-reload-for-steam"
+name = "Easy Restart / Reload for Steam"
+version = "1.8.0"
+author = "SaiyajinK"
+description = "Adds configurable Restart and Reload UI actions to the Steam root menu."
+
+[frontend]
+entry = "frontend/index.tsx"
+
+[frontend.globals]
+"@steambrew/client" = "window.MILLENNIUM_API"
