@@ -2,8 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/SteamClientHomebrew/Millennium/main/src/sys/plugin-schema.json",
   "name": "easy-restart-reload-for-steam",
   "common_name": "Easy Restart / Reload for Steam",
-  "description": "Adds configurable Restart, Reload UI, and Developer Mode restart actions to the Steam root menu.",
-  "version": "1.7.0",
-  "useBackend": true,
-  "backendType": "lua"
+  "description": "Adds configurable Restart and Reload UI actions to the Steam root menu.",
+  "version": "1.8.0",
+  "useBackend": false
 }
