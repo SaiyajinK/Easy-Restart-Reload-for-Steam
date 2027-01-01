@@ -34,7 +34,6 @@
 | ------------------------ | ------------------------------------------------ |
 | 🔄 Quick Restart         | Fully restarts Steam in one click                |
 | 🔃 Fast Reload           | Reloads the Steam interface without a full reboot |
-| 🛠️ Developer Mode       | Restarts Steam directly with the `-dev` argument |
 | ⚙️ Configurable Actions  | Enable or disable each menu action individually  |
 | 🌐 30 Languages          | Fully translated |
 | 🪶 Lightweight           | No unnecessary background processes             |
@@ -60,7 +59,7 @@ The plugin will be automatically translated into your Steam client's language.
 
 ### 📸 Preview :
 
-| <img width="347" height="387" alt="explorer_jVkRxbARYH" src="https://github.com/user-attachments/assets/280ff5f5-c943-4fcf-9d8f-4199628d0348" /> |
+| <img width="" height="" alt="errfs" src="https://github.com/user-attachments/assets/23501e14-a23c-4a7b-8274-5db76637b443" /> |
 | ------ |
 
 <p align="center">
@@ -76,20 +75,6 @@ The plugin will be automatically translated into your Steam client's language.
 | 3️⃣ | Click Download and Install |
 | 4️⃣ | Restart Steam |
 
-<br>
-
-### ✅ Manual Installation :
-
-| Step | Action |
-|--------|--------|
-| 1️⃣ | Download the latest release [here](https://github.com/SaiyajinK/Easy-Restart-Reload-for-Steam/releases) |
-| 2️⃣ | Navigate to `C:\Program Files (x86)\Steam\millennium\plugins\` |
-| 3️⃣ | Extract and copy the `easy-restart-reload-for-steam` folder into the `plugins` directory |
-| 4️⃣ | Restart Steam |
-| 5️⃣ | Enable the plugin from the Millennium settings |
-<br>
-<ins>NOTE</ins> : The plugin is now officially available through the Millennium Plugin Repository.<br> Manual installation remains available as an alternative.
-
 </p>
   <img width="700" height="1" src="https://via.placeholder.com/700x1/262626/262626">
 </p>
@@ -102,14 +87,15 @@ The plugin will be automatically translated into your Steam client's language.
   <img width="700" height="1" src="https://via.placeholder.com/700x1/262626/262626">
 </p>
 
-### 🧪 Tested and worked in this environnement : 
+### 🧪 Tested on Windows and Linux
 
-| Component | Version |
-|-----------|----------|
-| Steam Stable Client | 1785799196 |
-| Steam Beta Client | 1787790984 |
-| Steam API | SteamClient023 |
-| Millennium | Stable & beta |
+| Platform | Restart Steam | Reload Steam UI |
+|----------|---------------|-----------------|
+| Windows | ✅ Passed | ✅ Passed |
+| Ubuntu LTS | ✅ Passed | ✅ Passed |
+
+**Steam client** - Stable, build `1797911173`  
+**Steam API** - `SteamClient023`
 
 </p>
   <img width="700" height="1" src="https://via.placeholder.com/700x1/262626/262626">
